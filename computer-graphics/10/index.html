@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>ЛР10. Освещение 3D: Ламберт, Flat, Gouraud</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>ЛР10. Освещение 3D: Ламберт, Flat, Gouraud</h1>
+  <p class="desc">Диффузное освещение по закону Ламберта. Сравнение режимов Flat и Gouraud.</p>
+
+  <div class="workspace">
+    <canvas id="canvas" width="500" height="500"></canvas>
+
+    <div class="controls">
+      <h3>Параметры сцены</h3>
+      <label>Поворот X: <input type="range" id="rx" min="-180" max="180" value="20"><span id="rx-val">20°</span></label>
+      <label>Поворот Y: <input type="range" id="ry" min="-180" max="180" value="30"><span id="ry-val">30°</span></label>
+
+      <h3>Источник света</h3>
+      <label>Свет X: <input type="range" id="lx" min="-1" max="1" step="0.1" value="0.5"><span id="lx-val">0.5</span></label>
+      <label>Свет Y: <input type="range" id="ly" min="-1" max="1" step="0.1" value="-0.5"><span id="ly-val">-0.5</span></label>
+      <label>Свет Z: <input type="range" id="lz" min="-1" max="1" step="0.1" value="-1"><span id="lz-val">-1</span></label>
+      <label>Фоновый свет (ambient): <input type="range" id="ambient" min="0" max="0.5" step="0.05" value="0.15"><span id="ambient-val">0.15</span></label>
+
+      <h3>Режим освещения</h3>
+      <label><input type="radio" name="mode" value="none"> Без освещения</label>
+      <label><input type="radio" name="mode" value="flat" checked> Flat (одна интенсивность на грань)</label>
+      <label><input type="radio" name="mode" value="gouraud"> Gouraud (интерполяция по вершинам)</label>
+
+      <div class="buttons">
+        <button id="reset">Сбросить</button>
+        <button id="animate">▶ Анимация</button>
+      </div>
+    </div>
+  </div>
+
+  <h2>Автоматические проверки</h2>
+  <table id="checks">
+    <thead><tr><th>№</th><th>Проверка</th><th>Результат</th></tr></thead>
+    <tbody></tbody>
+  </table>
+
+  <script src="app.js"></script>
+</body>
+</html>

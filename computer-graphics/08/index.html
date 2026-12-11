@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>ЛР8. Основы 3D-графики: матрицы 4×4 и проекции</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>ЛР8. Основы 3D-графики: матрицы 4×4 и проекции</h1>
+  <p class="desc">Каркасный 3D-куб с управлением через матрицы переноса, поворота и масштабирования.</p>
+
+  <div class="workspace">
+    <canvas id="canvas" width="500" height="500"></canvas>
+
+    <div class="controls">
+      <h3>Параметры трансформации</h3>
+
+      <label>Поворот X: <input type="range" id="rx" min="-180" max="180" value="20"><span id="rx-val">20°</span></label>
+      <label>Поворот Y: <input type="range" id="ry" min="-180" max="180" value="30"><span id="ry-val">30°</span></label>
+      <label>Поворот Z: <input type="range" id="rz" min="-180" max="180" value="0"><span id="rz-val">0°</span></label>
+
+      <label>Перенос X: <input type="range" id="tx" min="-3" max="3" step="0.1" value="0"><span id="tx-val">0</span></label>
+      <label>Перенос Y: <input type="range" id="ty" min="-3" max="3" step="0.1" value="0"><span id="ty-val">0</span></label>
+      <label>Перенос Z: <input type="range" id="tz" min="-5" max="5" step="0.1" value="0"><span id="tz-val">0</span></label>
+
+      <label>Масштаб: <input type="range" id="scale" min="0.2" max="3" step="0.1" value="1"><span id="scale-val">1</span></label>
+
+      <label>FOV (перспектива): <input type="range" id="fov" min="100" max="800" value="300"><span id="fov-val">300</span></label>
+
+      <div class="buttons">
+        <button id="reset">Сбросить</button>
+        <button id="animate">▶ Анимация</button>
+      </div>
+    </div>
+  </div>
+
+  <h2>Автоматические проверки</h2>
+  <table id="checks">
+    <thead><tr><th>№</th><th>Проверка</th><th>Результат</th></tr></thead>
+    <tbody></tbody>
+  </table>
+
+  <script src="app.js"></script>
+</body>
+</html>

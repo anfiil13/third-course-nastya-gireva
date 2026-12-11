@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>ЛР9. Закрашенные 3D-модели: треугольники и Z-буфер</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>ЛР9. Закрашенные 3D-модели: треугольники и Z-буфер</h1>
+  <p class="desc">Растеризация треугольников с барицентрическими координатами и Z-буфером.</p>
+
+  <div class="workspace">
+    <canvas id="canvas" width="500" height="500"></canvas>
+
+    <div class="controls">
+      <h3>Параметры сцены</h3>
+      <label>Поворот X: <input type="range" id="rx" min="-180" max="180" value="20"><span id="rx-val">20°</span></label>
+      <label>Поворот Y: <input type="range" id="ry" min="-180" max="180" value="30"><span id="ry-val">30°</span></label>
+      <label>Масштаб: <input type="range" id="scale" min="0.3" max="2.5" step="0.1" value="1.2"><span id="scale-val">1.2</span></label>
+
+      <h3>Режим отрисовки</h3>
+      <label><input type="radio" name="mode" value="flat" checked> Flat (одна грань = один цвет)</label>
+      <label><input type="radio" name="mode" value="wire"> Каркас поверх</label>
+
+      <div class="buttons">
+        <button id="reset">Сбросить</button>
+        <button id="animate">▶ Анимация</button>
+      </div>
+    </div>
+  </div>
+
+  <h2>Автоматические проверки</h2>
+  <table id="checks">
+    <thead><tr><th>№</th><th>Проверка</th><th>Результат</th></tr></thead>
+    <tbody></tbody>
+  </table>
+
+  <script src="app.js"></script>
+</body>
+</html>
