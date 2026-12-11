@@ -1,0 +1,8 @@
+{
+  "name": "it-lr10",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "test": "jest --detectOpenHandles" },
+  "dependencies": { "express": "^4.18.2", "sqlite3": "^5.1.6" },
+  "devDependencies": { "jest": "^29.7.0", "supertest": "^6.3.3" }
+}

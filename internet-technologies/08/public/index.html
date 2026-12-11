@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>ЛР8: Пагинация и сортировка</title>
+  <style>body { font-family: sans-serif; padding: 20px; } .controls { margin-bottom: 20px; display: flex; gap: 10px; } table { border-collapse: collapse; width: 100%; } th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }</style>
+</head>
+<body>
+  <h1>Список книг (ЛР8)</h1>
+  <div class="controls">
+    <input type="text" id="search" placeholder="Поиск">
+    <select id="sort"><option value="id">По ID</option><option value="title">По названию</option></select>
+    <select id="order"><option value="ASC">По возрастанию</option><option value="DESC">По убыванию</option></select>
+    <button onclick="loadBooks()">Обновить</button>
+  </div>
+  <table id="booksTable"><thead><tr><th>ID</th><th>Название</th><th>Автор</th><th>Год</th><th>В наличии</th></tr></thead><tbody></tbody></table>
+  <div style="margin-top: 20px;">
+    <button onclick="changeOffset(-1)">Назад</button>
+    <span id="pageInfo"></span>
+    <button onclick="changeOffset(1)">Вперед</button>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="UTF-8"><title>ЛР9: Транзакции</title></head>
+<body>
+  <h1>Пакетное добавление книг (Транзакции)</h1>
+  <button onclick="addBatch()">Добавить 3 книги транзакционно</button>
+  <button onclick="addBadBatch()">Добавить с ошибкой (проверка отката)</button>
+  <pre id="result" style="background:#eee; padding:10px;"></pre>
+  <script>
+    async function addBatch() {
+      const books = [{ title: 'Книга 1', author: 'Автор 1', available: true }, { title: 'Книга 2', author: 'Автор 2', available: false }, { title: 'Книга 3', author: 'Автор 3', available: true }];
+      const res = await fetch('/api/books/batch', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(books) });
+      document.getElementById('result').innerText = await res.text();
+    }
+    async function addBadBatch() {
+      const res = await fetch('/api/books/batch', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify("это не массив") });
+      document.getElementById('result').innerText = await res.text();
+    }
+  </script>
+</body>
+</html>
